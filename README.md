@@ -1,8 +1,10 @@
 ![Chatterbox Multilingual Image](./Chatterbox-Multilingual.png)
 
 This is a patched version to fix an incorrectly assigned variable and to remove the watermarker, since it was causing crashes on my system.
-use at your own risk.
 
+Use at your own risk.
+
+I am using it to build my fork of https://github.com/devnen/Chatterbox-TTS-Server/tree/main with the Nano model available.
 
 # Chatterbox TTS
 

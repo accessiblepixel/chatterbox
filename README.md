@@ -1,5 +1,8 @@
 ![Chatterbox Multilingual Image](./Chatterbox-Multilingual.png)
 
+This is a patched version to fix an incorrectly assigned variable and to remove the watermarker, since it was causing crashes on my system.
+use at your own risk.
+
 
 # Chatterbox TTS
 

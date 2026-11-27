@@ -5,7 +5,6 @@ from pathlib import Path
 
 import librosa
 import torch
-import perth
 import pyloudnorm as ln
 
 from safetensors.torch import load_file
@@ -130,7 +129,6 @@ class ChatterboxTurboTTS:
         self.device = device
         self.conds = conds
         self.model_label = model_label  # "Turbo" or "Nano", used for logging
-        self.watermarker = perth.PerthImplicitWatermarker()
 
     @classmethod
     def from_local(cls, ckpt_dir, device, nano=False) -> 'ChatterboxTurboTTS':
@@ -230,7 +228,7 @@ class ChatterboxTurboTTS:
             meter = ln.Meter(sr)
             loudness = meter.integrated_loudness(wav)
             gain_db = target_lufs - loudness
-            gain_linear = 10.0 ** (gain_db / 20.0)
+            gain_linear = float(10.0 ** (gain_db / 20.0))
             if math.isfinite(gain_linear) and gain_linear > 0.0:
                 wav = wav * gain_linear
         except Exception as e:
@@ -316,5 +314,4 @@ class ChatterboxTurboTTS:
             n_cfm_timesteps=2,
         )
         wav = wav.squeeze(0).detach().cpu().numpy()
-        watermarked_wav = self.watermarker.apply_watermark(wav, sample_rate=self.sr)
-        return torch.from_numpy(watermarked_wav).unsqueeze(0)
+        return torch.from_numpy(wav).unsqueeze(0)
